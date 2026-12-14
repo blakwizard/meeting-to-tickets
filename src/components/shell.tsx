@@ -302,8 +302,10 @@ export function CommandPalette({
   onNavigate,
   onOpenFlag,
   onOpenTab,
+  onAddMeeting,
 }: {
   open: boolean;
+  onAddMeeting: () => void;
   onClose: () => void;
   onNavigate: (v: View) => void;
   onOpenFlag: (f: FlagId) => void;
@@ -351,11 +353,12 @@ export function CommandPalette({
         icon: <Avatar id={p} size={16} />,
         run: go(() => (p === "rachel" || p === "kofi" ? onOpenTab("transcript") : onOpenTab("handoff"))),
       })),
+      { id: "add", group: "Go to", label: "Add a meeting", meta: "Link, transcript or file", icon: <Icon name="plus" size={16} className="text-icon" />, run: go(onAddMeeting) },
       { id: "go-recap", group: "Go to", label: "Client recap", meta: "Checkout & home review", icon: <Icon name="send" size={16} className="text-icon" />, run: go(() => onOpenTab("recap")) },
       { id: "go-transcript", group: "Go to", label: "Transcript", meta: "Checkout & home review", icon: <Icon name="video" size={16} className="text-icon" />, run: go(() => onOpenTab("transcript")) },
       { id: "go-tickets", group: "Go to", label: "Tickets", meta: "Everything sent to Linear", icon: <Icon name="ticket" size={16} className="text-icon" />, run: go(() => onNavigate({ kind: "tickets" })) },
     ];
-  }, [onClose, onNavigate, onOpenFlag, onOpenTab]);
+  }, [onClose, onNavigate, onOpenFlag, onOpenTab, onAddMeeting]);
 
   const results = useMemo(() => {
     const s = q.trim().toLowerCase();

@@ -39,7 +39,7 @@ export function SendModal({
   const n = pending.size;
   return (
     <motion.div
-      className="absolute inset-0 z-40 grid place-items-center bg-black/30 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[60] grid place-items-center bg-black/30 p-4 backdrop-blur-[2px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

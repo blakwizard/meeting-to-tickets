@@ -20,6 +20,7 @@ import { RecapTab } from "./recap-tab";
 import { HandoffTab } from "./handoff-tab";
 import { SendModal } from "./send-modal";
 import { CommandPalette, Sidebar, type View } from "./shell";
+import { AddMeetingModal } from "./add-meeting";
 import { ClientPage, InboxPage, MeetingsPage, TicketsPage, WaitingPage } from "./pages";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -36,6 +37,7 @@ export function ReviewApp() {
   const [view, setView] = useState<View>({ kind: "meeting" });
   const [collapsed, setCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
   const [tab, setTab] = useState<Tab>("review");
   const [groups, setGroups] = useState<Group[]>(() => clone(initialGroups));
   const [history, setHistory] = useState<Snapshot[]>([]);
@@ -257,12 +259,14 @@ export function ReviewApp() {
           onToast={showToast}
           flagsOpen={reading ? 0 : openFlags.length}
         />
+        <AddMeetingModal open={addOpen} onClose={() => setAddOpen(false)} onDone={showToast} />
         <CommandPalette
           open={searchOpen}
           onClose={() => setSearchOpen(false)}
           onNavigate={navigate}
           onOpenFlag={openFlagFromSearch}
           onOpenTab={openTabFromSearch}
+          onAddMeeting={() => setAddOpen(true)}
         />
 
         <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
@@ -270,7 +274,7 @@ export function ReviewApp() {
 
           <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto">
             <div className="mx-auto flex max-w-[1118px] flex-col gap-6 px-5 pb-16 pt-8 md:px-10">
-              {view.kind === "meetings" && <MeetingsPage onNavigate={navigate} onToast={showToast} flagsOpen={openFlags.length} />}
+              {view.kind === "meetings" && <MeetingsPage onNavigate={navigate} onToast={showToast} onAdd={() => setAddOpen(true)} flagsOpen={openFlags.length} />}
               {view.kind === "client" && <ClientPage key={view.id} id={view.id} onNavigate={navigate} onToast={showToast} />}
               {view.kind === "inbox" && <InboxPage onNavigate={navigate} onToast={showToast} />}
               {view.kind === "tickets" && <TicketsPage fresh={freshTickets} onNavigate={navigate} />}

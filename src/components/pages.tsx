@@ -84,7 +84,7 @@ function MeetingRow({ m, onOpen }: { m: Meeting; onOpen: () => void }) {
 
 /* ---------------- Meetings ---------------- */
 
-export function MeetingsPage({ onNavigate, onToast, flagsOpen }: { onNavigate: Nav; onToast: Toast; flagsOpen: number }) {
+export function MeetingsPage({ onNavigate, onToast, onAdd, flagsOpen }: { onNavigate: Nav; onToast: Toast; onAdd: () => void; flagsOpen: number }) {
   const [filter, setFilter] = useState<"all" | "needs" | "sent">("all");
   const list = meetings
     .map((m) => (m.id === "checkout" ? { ...m, status: flagsOpen ? { label: `${flagsOpen} need your call`, tone: "warning" as const } : { label: "Reviewed", tone: "success" as const } } : m))
@@ -96,7 +96,7 @@ export function MeetingsPage({ onNavigate, onToast, flagsOpen }: { onNavigate: N
       title="Meetings"
       sub="8 meetings in the last two weeks across 3 clients"
       action={
-        <Button variant="primary" icon={<Icon name="plus" size={16} />} onClick={() => onToast("Adding a meeting is designed in the case study.")}>
+        <Button variant="primary" icon={<Icon name="plus" size={16} />} onClick={onAdd}>
           Add meeting
         </Button>
       }
