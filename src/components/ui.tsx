@@ -43,6 +43,16 @@ export function StatusIcon({ type }: { type: StatusType }) {
 
 export function Avatar({ id, size = 20, ring = false }: { id: PersonId; size?: number; ring?: boolean }) {
   const p = people[id];
+  if (!p.avatar)
+    return (
+      <span
+        title={p.name}
+        className={`grid shrink-0 place-items-center rounded-full bg-pending-bg font-medium text-pending ${ring ? "ring-2 ring-surface" : ""}`}
+        style={{ width: size, height: size, fontSize: Math.round(size * 0.4) }}
+      >
+        {p.name.split(" ").map((w) => w[0]).join("")}
+      </span>
+    );
   return (
     <Image
       src={p.avatar}

@@ -4,7 +4,6 @@
 
 /* MTT semantic tokens, mirrored from the Figma "MTT/Semantic" collection. */
 :root {
-  color-scheme: light;
   --bg-canvas: #fafafa;
   --bg-surface: #ffffff;
   --bg-subtle: #f6f6f6;
@@ -45,7 +44,6 @@
 }
 
 .dark {
-  color-scheme: dark;
   --bg-canvas: #0f0f10;
   --bg-surface: #161617;
   --bg-subtle: #1c1c1e;

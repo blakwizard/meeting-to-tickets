@@ -11,7 +11,11 @@ This repo is the working build of **Moment 1** from the concept: an account lead
 - **The agent's first read.** On load, the agent "reads" the call: decisions, action items and flags appear as it finds them. Skip it, or press **Replay** to watch it again.
 - **A date conflict.** Open *"When is the launch, and when are designs due?"*. The panel shows the agent's reasoning with numbered citations (hover one to find the quote), a timeline of the four dates, and the exact moments in the call.
 - **Resolve it.** *Split into 2* turns one muddy deadline into two clear deliverables. They land in Action items, the counts update, and **Undo** puts everything back.
-- **More flags.** *Next flag* (or ↑ / ↓) moves to the missing owner and the scope check against the client's SOW.
+- **More flags.** *Next flag* (or ↑ / ↓) moves to the missing owner and the scope check against the client's SOW. The second button on each flag takes the other path.
+- **Transcript.** The whole call, with the lines the agent used tagged. Click any source timestamp in a flag, the recap or a handoff brief to jump straight to that moment. Filter and search work.
+- **Client recap.** The email to Harvest. Switch the tone (Friendly, Neutral, Formal), turn sources off, and untick sections. Anything still flagged stays out of the recap until you resolve it.
+- **Team handoff.** One brief per person, each with a clip from the call. Sending Ife's brief assigns her the copy task and clears the "No owner" flag.
+- **Send to Linear.** Confirm where everything lands, undo for 30 seconds, and (with the demo switch) see how a single failed ticket is fixed without blocking the rest.
 - **Light and dark.** Toggle in the top bar. Both themes come from the same semantic tokens as the Figma file.
 
 ## Stack

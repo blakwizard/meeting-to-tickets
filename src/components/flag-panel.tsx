@@ -14,6 +14,8 @@ export function FlagPanel({
   onPrev,
   onNext,
   onResolve,
+  onAlt,
+  onJump,
 }: {
   id: FlagId;
   index: number;
@@ -22,6 +24,8 @@ export function FlagPanel({
   onPrev: () => void;
   onNext: () => void;
   onResolve: () => void;
+  onAlt: () => void;
+  onJump: (t: string) => void;
 }) {
   const f = flags[id];
   const [hover, setHover] = useState<number | null>(null);
@@ -120,8 +124,9 @@ export function FlagPanel({
                       <span className="text-fg-3">{p.org}</span>
                       <button
                         type="button"
+                        onClick={() => onJump(s.time)}
                         className="ml-auto flex items-center gap-1 rounded px-1 font-mono text-caption text-fg-2 hover:text-accent"
-                        title={`Play from ${s.time}`}
+                        title="Show in transcript"
                       >
                         <Icon name="play" size={10} />
                         {s.time}
@@ -175,7 +180,7 @@ export function FlagPanel({
           <Button variant="primary" onClick={onResolve}>
             {f.primary}
           </Button>
-          <Button variant="tertiary" onClick={onResolve}>
+          <Button variant="tertiary" onClick={onAlt}>
             {f.secondary}
           </Button>
           <Button variant="ghost" className="ml-auto" onClick={onClose}>

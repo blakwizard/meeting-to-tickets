@@ -3,7 +3,7 @@
 
 export type Tone = "warning" | "success" | "neutral" | "pending" | "info" | "danger" | "accent";
 export type StatusType = "conflict" | "owner" | "scope" | "decision" | "parked" | "action" | "waiting" | "split";
-export type PersonId = "rachel" | "kofi" | "tolu" | "seyi" | "dami";
+export type PersonId = "rachel" | "kofi" | "tolu" | "seyi" | "dami" | "ife";
 
 export const people: Record<PersonId, { name: string; org: string; avatar: string }> = {
   rachel: { name: "Rachel Mensah", org: "Harvest", avatar: "/rachel.webp" },
@@ -11,6 +11,7 @@ export const people: Record<PersonId, { name: string; org: string; avatar: strin
   tolu: { name: "Tolu Adeyemi", org: "Foldline", avatar: "/tolu.webp" },
   seyi: { name: "Seyi Bakare", org: "Foldline", avatar: "/seyi.webp" },
   dami: { name: "Dami Okafor", org: "Foldline", avatar: "/dami.webp" },
+  ife: { name: "Ife Nwosu", org: "Foldline", avatar: "" },
 };
 
 export type Item = {
@@ -84,7 +85,27 @@ export const resolutions: Record<FlagId, { title: string; meta: string; adds?: I
   scope: { title: "Change request drafted", meta: "Tolu to quote by Fri 5 Dec · no work until Harvest approves" },
 };
 
-export type Source = { n: number; who: PersonId; time: string; quote: string };
+// The secondary choice in each panel, and assigning Ife from the team handoff.
+export const altResolutions: Record<FlagId | "ownerIfe", { title: string; meta: string; adds?: Item[] }> = {
+  dates: { title: "Kept one date: launch Mon 15 Dec", meta: "Ad screens fold into the final designs · “Is 15 Dec firm?” added to the recap" },
+  owner: {
+    title: "Copy rewrite assigned to Dami",
+    meta: "Picked by Tolu · added to Action items",
+    adds: [{ id: "copy-new", type: "action", title: "Rewrite the empty-cart and error copy", meta: "Assigned from the flag", time: "21:05", pill: { tone: "info", label: "New" }, owner: "dami", isNew: true }],
+  },
+  scope: {
+    title: "Referral page treated as in scope",
+    meta: "Added to Action items · no quote sent",
+    adds: [{ id: "referral-new", type: "action", title: "Design the referral page", meta: "Kofi’s ₦2,000 invite credit", time: "18:30", pill: { tone: "info", label: "New" }, owner: "seyi", isNew: true }],
+  },
+  ownerIfe: {
+    title: "Copy rewrite assigned to Ife",
+    meta: "From the team handoff · HAR-142",
+    adds: [{ id: "copy-new", type: "action", title: "Rewrite the empty-cart and error copy", meta: "Ife · due Tue 9 Dec with the final designs", time: "21:05", pill: { tone: "info", label: "New" }, owner: "ife", isNew: true }],
+  },
+};
+
+export type Source ={ n: number; who: PersonId; time: string; quote: string };
 
 export type FlagDetail = {
   pill: string;
