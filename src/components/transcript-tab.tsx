@@ -55,13 +55,13 @@ export function TranscriptTab({ focus, onFocusDone }: { focus: string | null; on
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`h-7 rounded-md px-2.5 text-label font-medium transition-colors duration-150 ${filter === f.id ? "bg-surface text-fg shadow-[0_0_0_1px_var(--border-hairline)]" : "text-fg-2 hover:text-fg"}`}
+              className={`h-7 rounded-md px-2.5 text-label font-medium transition-colors duration-150 ${filter === f.id ? "bg-surface text-fg shadow-[0_0_0_1px_var(--mtt-border-hairline)]" : "text-fg-2 hover:text-fg"}`}
             >
               {f.label}
             </button>
           ))}
         </div>
-        <label className="ml-auto flex h-8 w-64 items-center gap-2 rounded-lg px-2.5 text-body shadow-[inset_0_0_0_1px_var(--border-strong)] focus-within:shadow-[inset_0_0_0_1px_var(--accent)]">
+        <label className="ml-auto flex h-8 w-64 items-center gap-2 rounded-lg px-2.5 text-body shadow-[inset_0_0_0_1px_var(--mtt-border-strong)] focus-within:shadow-[inset_0_0_0_1px_var(--mtt-accent)]">
           <Icon name="search" size={14} className="text-icon" />
           <input
             value={q}
@@ -77,7 +77,7 @@ export function TranscriptTab({ focus, onFocusDone }: { focus: string | null; on
         Zoom transcript · 38 min · 5 speakers · {rows.length} of {transcript.length} lines
       </div>
 
-      <ul className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+      <ul className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
         {rows.map((t) => {
           const p = people[t.who];
           const focused = focus === t.t;

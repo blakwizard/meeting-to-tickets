@@ -211,7 +211,7 @@ export function ReviewApp() {
       <div className="flex h-dvh bg-canvas p-2 text-fg">
         <Sidebar />
 
-        <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+        <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
           <TopBar onReplay={replay} />
 
           <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto">
@@ -294,7 +294,7 @@ export function ReviewApp() {
                         )}
                       </AnimatePresence>
 
-                      <div className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+                      <div className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
                         <AnimatePresence initial={false}>
                           {groups
                             .filter((g) => step >= (revealAt[g.id] ?? 0))
@@ -452,7 +452,7 @@ function Sidebar() {
         </div>
         <Icon name="sidebar" size={16} className="text-icon" />
       </div>
-      <div className="flex h-[34px] items-center gap-2 rounded-lg bg-surface px-2.5 text-body text-fg-3 shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+      <div className="flex h-[34px] items-center gap-2 rounded-lg bg-surface px-2.5 text-body text-fg-3 shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
         <Icon name="search" size={14} />
         Search
         <span className="ml-auto rounded bg-subtle px-1 font-mono text-caption text-fg-3">⌘K</span>
@@ -461,7 +461,7 @@ function Sidebar() {
         {nav.map(([icon, label, count, active]) => (
           <span
             key={label}
-            className={`flex h-8 items-center gap-2 rounded-lg px-2 text-body ${active ? "bg-subtle font-medium text-fg shadow-[inset_0_0_0_1px_var(--border-hairline)]" : "text-fg-2"}`}
+            className={`flex h-8 items-center gap-2 rounded-lg px-2 text-body ${active ? "bg-subtle font-medium text-fg shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]" : "text-fg-2"}`}
           >
             <Icon name={icon} size={16} className={active ? "text-fg" : "text-icon"} />
             {label}
@@ -709,7 +709,7 @@ function ReadingCard({ step, onSkip }: { step: number; onSkip: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.15 } }}
-      className="flex flex-col gap-3 rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-hairline)]"
+      className="flex flex-col gap-3 rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]"
     >
       <div className="flex items-center gap-2">
         <span className="grid size-6 place-items-center rounded-full bg-accent-subtle text-accent">
@@ -855,7 +855,7 @@ function Row({
                     e.stopPropagation();
                     onUndo();
                   }}
-                  className="flex h-7 items-center gap-1 rounded-md px-2 text-label font-medium text-fg-2 shadow-[inset_0_0_0_1px_var(--border-strong)] hover:bg-hover hover:text-fg"
+                  className="flex h-7 items-center gap-1 rounded-md px-2 text-label font-medium text-fg-2 shadow-[inset_0_0_0_1px_var(--mtt-border-strong)] hover:bg-hover hover:text-fg"
                 >
                   <Icon name="undo" size={14} />
                   Undo

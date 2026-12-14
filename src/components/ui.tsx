@@ -77,7 +77,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; icon?: ReactNode }) {
   const v: Record<Variant, string> = {
     primary: "bg-accent text-on-accent hover:bg-accent-hover",
-    tertiary: "bg-surface text-fg shadow-[inset_0_0_0_1px_var(--border-strong)] hover:bg-hover",
+    tertiary: "bg-surface text-fg shadow-[inset_0_0_0_1px_var(--mtt-border-strong)] hover:bg-hover",
     ghost: "text-fg-2 hover:bg-hover hover:text-fg",
   };
   return (

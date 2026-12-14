@@ -63,7 +63,7 @@ export function RecapTab({
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
       {/* Composer */}
-      <div className="flex flex-col overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+      <div className="flex flex-col overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
         <Field label="To">
           <Chip id="rachel" />
           <Chip id="kofi" />
@@ -77,14 +77,14 @@ export function RecapTab({
         </Field>
 
         <div className="flex flex-wrap items-center gap-3 border-b border-hairline bg-subtle px-4 py-2">
-          <div className="flex rounded-lg bg-canvas p-0.5 shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+          <div className="flex rounded-lg bg-canvas p-0.5 shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
             {tones.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 disabled={sent}
                 onClick={() => setTone(t.id)}
-                className={`h-7 rounded-md px-2.5 text-label font-medium transition-colors duration-150 ${tone === t.id ? "bg-surface text-fg shadow-[0_0_0_1px_var(--border-hairline)]" : "text-fg-2 hover:text-fg"}`}
+                className={`h-7 rounded-md px-2.5 text-label font-medium transition-colors duration-150 ${tone === t.id ? "bg-surface text-fg shadow-[0_0_0_1px_var(--mtt-border-hairline)]" : "text-fg-2 hover:text-fg"}`}
               >
                 {t.label}
               </button>
@@ -221,7 +221,7 @@ export function RecapTab({
 
       {/* Side */}
       <div className="flex flex-col gap-4">
-        <div className="rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+        <div className="rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
           <p className="text-body font-medium">What goes to Harvest</p>
           <p className="mb-3 text-label text-fg-3">Only client-facing items. Untick to leave a part out.</p>
           <ul className="flex flex-col gap-1">
@@ -236,7 +236,7 @@ export function RecapTab({
                     onChange={(e) => setOn((o) => ({ ...o, [s.id]: e.target.checked }))}
                   />
                   <span
-                    className={`grid size-4 place-items-center rounded transition-colors ${on[s.id] && !s.disabled ? "bg-accent text-on-accent" : "shadow-[inset_0_0_0_1px_var(--border-strong)]"}`}
+                    className={`grid size-4 place-items-center rounded transition-colors ${on[s.id] && !s.disabled ? "bg-accent text-on-accent" : "shadow-[inset_0_0_0_1px_var(--mtt-border-strong)]"}`}
                   >
                     {on[s.id] && !s.disabled && <Icon name="tick" size={12} />}
                   </span>

@@ -54,7 +54,7 @@ export function SendModal({
         exit={{ opacity: 0, scale: 0.98, y: 4 }}
         transition={{ duration: 0.28, ease: EASE }}
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[88%] w-full max-w-[560px] flex-col overflow-hidden rounded-2xl bg-elevated shadow-[var(--panel-shadow)]"
+        className="flex max-h-[88%] w-full max-w-[560px] flex-col overflow-hidden rounded-2xl bg-elevated shadow-[var(--mtt-panel-shadow)]"
       >
         <div className="flex items-start gap-3 px-6 pb-4 pt-6">
           <div className="flex-1">
@@ -73,7 +73,7 @@ export function SendModal({
             const items = groups.find((g) => g.id === s.group)?.items.filter((i) => pending.has(i.id)) ?? [];
             if (!items.length) return null;
             return (
-              <div key={s.group} className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+              <div key={s.group} className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
                 <div className="flex items-center gap-2 bg-subtle px-3 py-2.5">
                   <Image src="/logo-harvest.png" alt="" width={20} height={20} className="rounded-[6px]" />
                   <span className="text-body font-medium">Harvest · HAR</span>

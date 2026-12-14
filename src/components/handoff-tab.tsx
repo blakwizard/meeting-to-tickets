@@ -28,7 +28,7 @@ export function HandoffTab({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
-      <div className="h-fit overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+      <div className="h-fit overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
         <div className="border-b border-hairline px-4 py-3">
           <p className="text-body font-medium">Who needs to know</p>
           <p className="text-label text-fg-3">One short brief per person, with clips from the call.</p>
@@ -73,7 +73,7 @@ export function HandoffTab({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.2, ease: EASE }}
-          className="flex flex-col overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--border-hairline)]"
+          className="flex flex-col overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]"
         >
           <div className="flex items-center gap-3 border-b border-hairline px-5 py-4">
             {person.avatar ? <Avatar id={person.avatar} size={32} /> : <Avatar id="ife" size={32} />}
@@ -93,7 +93,7 @@ export function HandoffTab({
             )}
             <p className="text-reading">{b.intro}</p>
 
-            <div className="flex items-center gap-3 rounded-xl px-4 py-3 shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+            <div className="flex items-center gap-3 rounded-xl px-4 py-3 shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
               <span className="grid size-8 place-items-center rounded-lg bg-subtle text-icon">
                 <Icon name="ticket" size={16} />
               </span>
@@ -144,7 +144,7 @@ export function HandoffTab({
             <span className="text-label text-fg-3">
               {sent[sel] ? `Sent to ${person.name.split(" ")[0]} in Slack · just now` : `${person.name.split(" ")[0]} can ask questions about the call from the brief`}
             </span>
-            <span className="ml-auto flex h-9 items-center gap-1.5 rounded-lg px-3 text-body shadow-[inset_0_0_0_1px_var(--border-strong)]">
+            <span className="ml-auto flex h-9 items-center gap-1.5 rounded-lg px-3 text-body shadow-[inset_0_0_0_1px_var(--mtt-border-strong)]">
               Slack
               <Icon name="chevDown" size={14} className="text-icon" />
             </span>

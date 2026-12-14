@@ -39,7 +39,7 @@ export function FlagPanel({
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 24 }}
       transition={{ duration: 0.26, ease: [0.23, 1, 0.32, 1] }}
-      className="absolute inset-y-0 right-0 z-20 flex w-full flex-col overflow-hidden rounded-xl bg-elevated shadow-[var(--panel-shadow)] md:w-[512px]"
+      className="absolute inset-y-0 right-0 z-20 flex w-full flex-col overflow-hidden rounded-xl bg-elevated shadow-[var(--mtt-panel-shadow)] md:w-[512px]"
     >
       {/* Header */}
       <div className="flex h-[54px] shrink-0 items-center gap-2 px-5">
@@ -169,7 +169,7 @@ export function FlagPanel({
               className="peer sr-only"
             />
             <span
-              className={`grid size-4 place-items-center rounded transition-colors duration-150 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent ${checked ? "bg-accent text-on-accent" : "shadow-[inset_0_0_0_1px_var(--border-strong)]"}`}
+              className={`grid size-4 place-items-center rounded transition-colors duration-150 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent ${checked ? "bg-accent text-on-accent" : "shadow-[inset_0_0_0_1px_var(--mtt-border-strong)]"}`}
             >
               {checked && <Icon name="tick" size={12} />}
             </span>
@@ -230,7 +230,7 @@ const day = (d: number) => {
 
 function Timeline() {
   return (
-    <section className="flex flex-col gap-3 rounded-xl px-4 pb-3.5 pt-4 shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+    <section className="flex flex-col gap-3 rounded-xl px-4 pb-3.5 pt-4 shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
       <div className="flex items-center justify-between text-label">
         <span className="text-fg-2">How the dates line up</span>
         <span className="flex items-center gap-1.5 text-fg-2">
@@ -318,7 +318,7 @@ function Dot({ at, soft }: { at: number; soft?: boolean }) {
 
 function SowCheck() {
   return (
-    <section className="flex flex-col gap-3 rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-hairline)]">
+    <section className="flex flex-col gap-3 rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
       <div className="flex items-start gap-2">
         <Icon name="database" size={16} className="mt-0.5 text-icon" />
         <div className="flex-1">
