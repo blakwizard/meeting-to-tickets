@@ -39,7 +39,7 @@
   --mtt-pending-solid: #7c3aed;
   --mtt-neutral-bg: #f6f6f6;
   --mtt-neutral-text: #525252;
-  --mtt-panel-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+  --mtt-panel-shadow: 0 0 0 1px var(--mtt-border-hairline), 0 4px 24px 2px rgba(0, 0, 0, 0.08);
   --mtt-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -78,7 +78,7 @@
   --mtt-pending-solid: #8b5cf6;
   --mtt-neutral-bg: rgb(255 255 255 / 0.07);
   --mtt-neutral-text: #c4c4c4;
-  --mtt-panel-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgb(255 255 255 / 0.13);
+  --mtt-panel-shadow: 0 0 0 1px var(--mtt-border-strong), 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
