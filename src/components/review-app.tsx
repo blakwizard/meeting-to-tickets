@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
@@ -20,6 +19,8 @@ import { TranscriptTab } from "./transcript-tab";
 import { RecapTab } from "./recap-tab";
 import { HandoffTab } from "./handoff-tab";
 import { SendModal } from "./send-modal";
+import { CommandPalette, Sidebar, type View } from "./shell";
+import { ClientPage, InboxPage, MeetingsPage, TicketsPage, WaitingPage } from "./pages";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 const UNDO_SECONDS = 30;
@@ -32,6 +33,9 @@ type Snapshot = { groups: Group[]; sent: string[]; failed: string | null; flag?:
 const revealAt: Record<string, number> = { decisions: 1, actions: 2, waiting: 2, needs: 3 };
 
 export function ReviewApp() {
+  const [view, setView] = useState<View>({ kind: "meeting" });
+  const [collapsed, setCollapsed] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [tab, setTab] = useState<Tab>("review");
   const [groups, setGroups] = useState<Group[]>(() => clone(initialGroups));
   const [history, setHistory] = useState<Snapshot[]>([]);
@@ -204,18 +208,75 @@ export function ReviewApp() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // ⌘K / Ctrl+K opens search, [ toggles the sidebar
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((o) => !o);
+      }
+      const typing = (e.target as HTMLElement)?.closest?.("input, textarea");
+      if (e.key === "[" && !typing) setCollapsed((c) => !c);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const navigate = useCallback((v: View) => {
+    setOpen(null);
+    setView(v);
+  }, []);
+  const openFlagFromSearch = useCallback((f: FlagId) => {
+    setView({ kind: "meeting" });
+    setTab("review");
+    setStep(readSteps.length);
+    setOpen(f);
+  }, []);
+  const openTabFromSearch = useCallback((t: "transcript" | "recap" | "handoff") => {
+    setView({ kind: "meeting" });
+    setStep(readSteps.length);
+    setOpen(null);
+    setTab(t);
+  }, []);
+  const freshTickets = sent.filter((id) => linearIds[id]).map((id) => {
+    const it = all.find((i) => i.id === id)!;
+    return { id: linearIds[id], title: it.title, owner: it.owner };
+  });
+
   const sendLabel = reading ? "Send when ready" : pending.size ? `Send ${pending.size} ready` : null;
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex h-dvh bg-canvas p-2 text-fg">
-        <Sidebar />
+        <Sidebar
+          view={view}
+          collapsed={collapsed}
+          onToggle={() => setCollapsed((c) => !c)}
+          onNavigate={navigate}
+          onSearch={() => setSearchOpen(true)}
+          onToast={showToast}
+          flagsOpen={reading ? 0 : openFlags.length}
+        />
+        <CommandPalette
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          onNavigate={navigate}
+          onOpenFlag={openFlagFromSearch}
+          onOpenTab={openTabFromSearch}
+        />
 
         <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
-          <TopBar onReplay={replay} />
+          <TopBar view={view} onReplay={replay} onNavigate={navigate} />
 
           <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto">
             <div className="mx-auto flex max-w-[1118px] flex-col gap-6 px-5 pb-16 pt-8 md:px-10">
+              {view.kind === "meetings" && <MeetingsPage onNavigate={navigate} onToast={showToast} flagsOpen={openFlags.length} />}
+              {view.kind === "client" && <ClientPage key={view.id} id={view.id} onNavigate={navigate} onToast={showToast} />}
+              {view.kind === "inbox" && <InboxPage onNavigate={navigate} onToast={showToast} />}
+              {view.kind === "tickets" && <TicketsPage fresh={freshTickets} onNavigate={navigate} />}
+              {view.kind === "waiting" && <WaitingPage onToast={showToast} />}
+              {view.kind === "meeting" && (
+              <>
               {/* Page header */}
               <div className="flex flex-col gap-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
@@ -377,11 +438,13 @@ export function ReviewApp() {
                   )}
                 </motion.div>
               </AnimatePresence>
+              </>
+              )}
             </div>
           </div>
 
           <AnimatePresence>
-            {open && tab === "review" && (
+            {open && tab === "review" && view.kind === "meeting" && (
               <FlagPanel
                 key="panel"
                 id={open}
@@ -398,7 +461,7 @@ export function ReviewApp() {
           </AnimatePresence>
 
           <AnimatePresence>
-            {sendOpen && (
+            {sendOpen && view.kind === "meeting" && (
               <SendModal
                 groups={groups}
                 pending={pending}
@@ -430,74 +493,6 @@ export function ReviewApp() {
 
 /* ---------------- Shell ---------------- */
 
-function Sidebar() {
-  const nav: [IconName, string, string | null, boolean][] = [
-    ["inbox", "Inbox", "4", false],
-    ["video", "Meetings", null, true],
-    ["ticket", "Tickets", "23", false],
-    ["clock", "Waiting on client", "3", false],
-  ];
-  const clients: [string, string, string][] = [
-    ["Harvest", "/logo-harvest.png", "12"],
-    ["Paylane", "/logo-paylane.png", "5"],
-    ["Oriki Museum", "/logo-oriki.png", "2"],
-  ];
-  return (
-    <aside className="hidden w-[232px] shrink-0 flex-col gap-5 px-3 py-3 text-fg lg:flex">
-      <div className="flex items-center justify-between px-1">
-        <div className="flex items-center gap-2">
-          <Image src="/logo-foldline.png" alt="" width={22} height={22} className="rounded-md" />
-          <span className="text-body font-medium text-fg">Foldline Studio</span>
-          <Icon name="unfold" size={14} className="text-icon" />
-        </div>
-        <Icon name="sidebar" size={16} className="text-icon" />
-      </div>
-      <div className="flex h-[34px] items-center gap-2 rounded-lg bg-surface px-2.5 text-body text-fg-3 shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]">
-        <Icon name="search" size={14} />
-        Search
-        <span className="ml-auto rounded bg-subtle px-1 font-mono text-caption text-fg-3">⌘K</span>
-      </div>
-      <nav className="flex flex-col gap-0.5">
-        {nav.map(([icon, label, count, active]) => (
-          <span
-            key={label}
-            className={`flex h-8 items-center gap-2 rounded-lg px-2 text-body ${active ? "bg-subtle font-medium text-fg shadow-[inset_0_0_0_1px_var(--mtt-border-hairline)]" : "text-fg-2"}`}
-          >
-            <Icon name={icon} size={16} className={active ? "text-fg" : "text-icon"} />
-            {label}
-            {count &&
-              (label === "Inbox" ? (
-                <span className="ml-auto grid h-[18px] min-w-[22px] place-items-center rounded-full bg-danger-solid px-1.5 text-caption font-medium text-white">
-                  {count}
-                </span>
-              ) : (
-                <span className="ml-auto text-label text-fg-3">{count}</span>
-              ))}
-          </span>
-        ))}
-      </nav>
-      <div className="flex flex-col gap-1">
-        <span className="px-2 text-label text-fg-3">Clients</span>
-        {clients.map(([name, logo, count]) => (
-          <span key={name} className={`flex h-8 items-center gap-2 rounded-lg px-2 text-body ${name === "Harvest" ? "text-fg" : "text-fg-2"}`}>
-            <Image src={logo} alt="" width={20} height={20} className="rounded-[6px]" />
-            {name}
-            <span className="ml-auto text-label text-fg-3">{count}</span>
-          </span>
-        ))}
-      </div>
-      <div className="mt-auto flex items-center gap-2 px-1">
-        <Avatar id="tolu" size={24} />
-        <div className="flex flex-col">
-          <span className="text-label font-medium text-fg">Tolu Adeyemi</span>
-          <span className="text-label text-fg-3">Account lead</span>
-        </div>
-        <Icon name="unfold" size={14} className="ml-auto text-icon" />
-      </div>
-    </aside>
-  );
-}
-
 function subscribeTheme(cb: () => void) {
   const mo = new MutationObserver(cb);
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
@@ -519,7 +514,14 @@ function setTheme(dark: boolean) {
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
 }
 
-function TopBar({ onReplay }: { onReplay: () => void }) {
+const viewTitle: Record<Exclude<View["kind"], "meeting" | "client">, string> = {
+  meetings: "Meetings",
+  inbox: "Inbox",
+  tickets: "Tickets",
+  waiting: "Waiting on client",
+};
+
+function TopBar({ view, onReplay, onNavigate }: { view: View; onReplay: () => void; onNavigate: (v: View) => void }) {
   const dark = useSyncExternalStore(
     subscribeTheme,
     () => document.documentElement.classList.contains("dark"),
@@ -528,16 +530,34 @@ function TopBar({ onReplay }: { onReplay: () => void }) {
   return (
     <div className="flex h-[53px] shrink-0 items-center gap-2 border-b border-hairline px-5 text-fg">
       <div className="flex min-w-0 items-center gap-1.5 text-body">
-        <span className="text-fg-3">Meetings</span>
-        <span className="text-fg-3">/</span>
-        <span className="text-fg-3">Harvest</span>
-        <span className="text-fg-3">/</span>
-        <span className="truncate font-medium text-fg">Checkout &amp; home review</span>
+        {view.kind === "meeting" ? (
+          <>
+            <button type="button" onClick={() => onNavigate({ kind: "meetings" })} className="text-fg-3 transition-colors hover:text-fg">
+              Meetings
+            </button>
+            <span className="text-fg-3">/</span>
+            <button type="button" onClick={() => onNavigate({ kind: "client", id: "harvest" })} className="text-fg-3 transition-colors hover:text-fg">
+              Harvest
+            </button>
+            <span className="text-fg-3">/</span>
+            <span className="truncate font-medium text-fg">Checkout &amp; home review</span>
+          </>
+        ) : view.kind === "client" ? (
+          <>
+            <span className="text-fg-3">Clients</span>
+            <span className="text-fg-3">/</span>
+            <span className="font-medium text-fg">{view.id === "oriki" ? "Oriki Museum" : view.id[0].toUpperCase() + view.id.slice(1)}</span>
+          </>
+        ) : (
+          <span className="font-medium text-fg">{viewTitle[view.kind]}</span>
+        )}
       </div>
       <div className="ml-auto flex items-center gap-1">
-        <Button variant="ghost" className="h-8" onClick={onReplay} icon={<Icon name="replay" size={14} />}>
-          Replay
-        </Button>
+        {view.kind === "meeting" && (
+          <Button variant="ghost" className="h-8" onClick={onReplay} icon={<Icon name="replay" size={14} />}>
+            Replay
+          </Button>
+        )}
         <IconButton label={dark ? "Switch to light mode" : "Switch to dark mode"} onClick={() => setTheme(!dark)}>
           <Icon name={dark ? "sun" : "moon"} size={16} />
         </IconButton>
